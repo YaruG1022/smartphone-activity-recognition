@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
       - name: Build APK and prepare Android 35
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
@@ -23,7 +24,7 @@ jobs:
           python -m pip install numpy scikit-learn
       - name: Boot Pixel 7 emulator
         run: |
-          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          sudo chown "$(id -un)" /dev/kvm
           echo no | avdmanager create avd -n harss-ci -k 'system-images;android-35;google_apis;x86_64' -d pixel_7
           printf '\nhw.accelerometer=yes\nhw.gyroscope=yes\n' >> "$HOME/.android/avd/harss-ci.avd/config.ini"
           "$ANDROID_HOME/emulator/emulator" -avd harss-ci -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim > "$RUNNER_TEMP/emulator.log" 2>&1 &
@@ -38,7 +39,9 @@ jobs:
         env:
           PYTHONPATH: ml/src
           OPENBLAS_NUM_THREADS: '1'
-        run: python -u mobile/tests/emulator_session.py --seconds 600 --output mobile/build/emulator-run
+        run: |
+          python -u mobile/tests/emulator_session.py --seconds 20 --output mobile/build/emulator-run/smoke
+          python -u mobile/tests/emulator_session.py --seconds 600 --output mobile/build/emulator-run/stability
       - name: Save test evidence
         if: always()
         uses: actions/upload-artifact@v4
