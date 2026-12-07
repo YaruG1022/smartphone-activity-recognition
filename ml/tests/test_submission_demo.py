@@ -43,3 +43,14 @@ class SubmissionDemoTests(unittest.TestCase):
             scored = score_sessions([path], "final_test")
             self.assertEqual(scored["sessions"][0]["matching_predictions"], 1)
             self.assertEqual(scored["pooled_window_metrics"]["accuracy"], 1)
+
+            meta.update(purpose="quick_check", activity_id=None)
+            (path / "metadata.json").write_text(json.dumps(meta))
+            with self.assertRaises(ValueError):
+                score_sessions([path], "final_test")
+            quick = score_sessions([path], "quick_check")
+            self.assertIsNone(quick["pooled_window_metrics"])
+            self.assertEqual(quick["sessions"][0]["matching_predictions"], 1)
+            meta["activity_id"] = 1
+            (path / "metadata.json").write_text(json.dumps(meta))
+            self.assertEqual(score_sessions([path], "quick_check")["sessions"][0]["accuracy"], 1)

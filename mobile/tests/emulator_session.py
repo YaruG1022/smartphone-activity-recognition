@@ -55,10 +55,20 @@ def set_sensor(name, value):
 def run(seconds, output):
     session = "emu-" + str(int(time.time()))
     adb("shell", "am", "start", "-S", "-W", "-n", "edu.wsu.harss/.MainActivity")
-    tap_text("Replay six benchmark examples")
+    tap_text("Replay demo")
     replay = find(lambda n: n["text"].count("max error") == 6)["text"]
     print(replay, flush=True)
     (output / "replay.png").write_bytes(adb("exec-out", "screencap", "-p"))
+
+    tap_text("Start recognition")
+    find(lambda n: n["text"] in {"Walking", "Walking upstairs", "Walking downstairs", "Standing", "Sitting", "Lying down"})
+    tap_text("Stop")
+    find(lambda n: n["text"] == "Actual activity: Unlabeled")
+    tap_text("Label activity (optional)")
+    tap_text("Standing")
+    find(lambda n: n["text"] == "Actual activity: Standing")
+    tap_text("Done")
+    tap_text("Experiment mode")
 
     tap(find(lambda n: n["class"] == "android.widget.EditText" and n["text"] == ""))
     adb("shell", "input", "text", session)
