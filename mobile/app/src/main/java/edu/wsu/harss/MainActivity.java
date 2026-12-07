@@ -23,6 +23,8 @@ public final class MainActivity extends Activity implements SensorEventListener 
     private TextView status;
     private EditText participant, session;
     private Spinner purpose, label;
+    private boolean pocketMode;
+    private Spinner pocketSide, phoneTop, screenFace;
     private Button start, stop, replay, export;
     private File recordings, selected;
 
@@ -52,6 +54,17 @@ public final class MainActivity extends Activity implements SensorEventListener 
             return insets;
         });
         setContentView(scroll);
+        pocketMode = "edu.wsu.harss.orientation".equals(getPackageName());
+        if (pocketMode) {
+            pocketSide = spinner(panel, "Front pants pocket", new String[]{"Unspecified", "Left", "Right"});
+            phoneTop = spinner(panel, "Phone top", new String[]{"Unspecified", "Up", "Down", "Horizontal"});
+            screenFace = spinner(panel, "Screen facing", new String[]{"Unspecified", "Outward", "Inward"});
+            if (saved != null) {
+                pocketSide.setSelection(saved.getInt("pocketSide"));
+                phoneTop.setSelection(saved.getInt("phoneTop"));
+                screenFace.setSelection(saved.getInt("screenFace"));
+            }
+        }
         simple = new LinearLayout(this);
         simple.setOrientation(LinearLayout.VERTICAL);
         panel.addView(simple);
@@ -61,7 +74,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
         panel = experiment;
         TextView title = text(panel, "Activity recognition");
         title.setTextSize(26);
-        text(panel, "Secure the phone at the waist, top toward head and screen outward. Start and stop during one stable activity.");
+        text(panel, pocketMode ? "Use one placement and activity per recording." : "Secure the phone at the waist, top toward head and screen outward. Start and stop during one stable activity.");
         participant = field(panel, "Participant ID", "p01");
         session = field(panel, "Session ID", "");
         label = spinner(panel, "Activity", Classifier.LABELS);
@@ -110,7 +123,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
             }
         }
         text(simple, "Activity recognition").setTextSize(30);
-        text(simple, "Wear the phone at your waist, top up and screen facing out.");
+        text(simple, pocketMode ? "Set the pocket and orientation before recording." : "Wear the phone at your waist, top up and screen facing out.");
         primary("Start recognition", this::startQuick).setEnabled(model != null);
         button(simple, "Replay demo", this::replay).setEnabled(model != null);
         button(simple, "Experiment mode", () -> showMode(true));
@@ -181,6 +194,11 @@ public final class MainActivity extends Activity implements SensorEventListener 
     }
     private void buttons() {
         boolean idle = recording == null;
+        if (pocketMode) {
+            pocketSide.setEnabled(idle);
+            phoneTop.setEnabled(idle);
+            screenFace.setEnabled(idle);
+        }
         start.setEnabled(idle && model != null); stop.setEnabled(!idle); replay.setEnabled(idle && model != null);
         export.setEnabled(idle); participant.setEnabled(idle); session.setEnabled(idle);
         label.setEnabled(idle); purpose.setEnabled(idle); simpleMode.setEnabled(idle);
@@ -200,7 +218,10 @@ public final class MainActivity extends Activity implements SensorEventListener 
         if (a == null || g == null) { message().setText("Live capture requires an accelerometer and gyroscope."); return; }
         try {
             activeDir = new File(recordings, id);
-            recording = new Recording(activeDir, person, role, activity, model);
+            recording = new Recording(activeDir, person, role, activity, model,
+                    pocketMode ? pocketSide.getSelectedItem().toString().toLowerCase(Locale.ROOT) : null,
+                    pocketMode ? phoneTop.getSelectedItem().toString().toLowerCase(Locale.ROOT) : null,
+                    pocketMode ? screenFace.getSelectedItem().toString().toLowerCase(Locale.ROOT) : null);
             if (!manager.registerListener(this, a, 20000) || !manager.registerListener(this, g, 20000))
                 throw new IOException("Could not register both sensors");
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -248,6 +269,11 @@ public final class MainActivity extends Activity implements SensorEventListener 
     @Override protected void onPause() { finishRecording(); super.onPause(); }
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        if (pocketMode) {
+            out.putInt("pocketSide", pocketSide.getSelectedItemPosition());
+            out.putInt("phoneTop", phoneTop.getSelectedItemPosition());
+            out.putInt("screenFace", screenFace.getSelectedItemPosition());
+        }
         out.putBoolean("experiment", inExperiment);
         if (quickResult != null) out.putString("quick", quickResult.getName());
         if (selected != null) out.putString("export", selected.getName());

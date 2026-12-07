@@ -40,6 +40,23 @@ class DemoCNN:
         return features @ self.head.T + self.bias
 
 
+def pocket_scores(model, raw, phone_top="unspecified", screen_face="unspecified"):
+    """Return pocket-v2 logits from canonical-unit windows in their recorded axes."""
+    top = -1 if phone_top == "down" else 1
+    face = -1 if screen_face == "inward" else 1
+    view = raw * np.array([top * face, top, face] * 2)
+    first = model.predict(view)
+    scores = first.copy()
+    gait = first.argmax(axis=1) < 3
+    for _ in range(3):
+        view = view[..., [1, 0, 2, 4, 3, 5]].copy()
+        view[..., [0, 3]] *= -1
+        turned = model.predict(view)
+        gait &= turned.argmax(axis=1) < 3
+        scores += turned
+    return np.where(gait[:, None], scores / 4, first)
+
+
 def replay():
     model = DemoCNN()
     path = ASSETS / "replay.csv"
@@ -64,6 +81,7 @@ def score_sessions(directories, purpose):
     from harss_supervised.metrics import classification_metrics
 
     model = DemoCNN()
+    pocket_model = None
     sessions, true_labels, predicted_labels, seen = [], [], [], set()
     for directory in directories:
         meta = load_metadata(directory / "metadata.json", allow_quick_check=purpose == "quick_check")
@@ -73,7 +91,19 @@ def score_sessions(directories, purpose):
         x, starts, summary = window_recording(read_events(directory / "events.csv"), meta)
         if len(x) == 0:
             raise ValueError(f"No complete windows in {directory}")
-        predicted = np.concatenate([model.predict(x[i:i+64]).argmax(axis=1) for i in range(0, len(x), 64)])
+        pocket = meta.get("inference_mode") == "pocket-v2"
+        if pocket and pocket_model is None:
+            pocket_model = DemoCNN(ROOT / "mobile/variants/orientation")
+        baseline, predictions = [], []
+        for i in range(0, len(x), 64):
+            batch = x[i:i+64]
+            if pocket:
+                baseline.extend(pocket_model.predict(batch).argmax(axis=1))
+                logits = pocket_scores(pocket_model, batch, meta["phone_top"], meta["screen_face"])
+            else:
+                logits = model.predict(batch)
+            predictions.extend(logits.argmax(axis=1))
+        predicted = np.asarray(predictions)
         with (directory / "predictions.csv").open(newline="") as stream:
             live = {int(row["window_start_ns"]): int(row["predicted_activity_id"])-1
                     for row in csv.DictReader(stream)}
@@ -88,6 +118,11 @@ def score_sessions(directories, purpose):
                          "accuracy": accuracy, **summary,
                          "live_windows": len(live), "matched_windows": len(matched),
                          "matching_predictions": sum(p == q for p, q in matched)})
+        if pocket:
+            sessions[-1].update(placement=meta["placement"], phone_top=meta["phone_top"],
+                                screen_face=meta["screen_face"], activity_id=meta["activity_id"],
+                                baseline_accuracy=float(np.mean(np.asarray(baseline) == true))
+                                if meta["activity_id"] is not None else None)
     return {"purpose": purpose, "sessions": sessions, "classes": model.manifest["classes"],
             "pooled_window_metrics": classification_metrics(true_labels, predicted_labels) if true_labels else None}
 

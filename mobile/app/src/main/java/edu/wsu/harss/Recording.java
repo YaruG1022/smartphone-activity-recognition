@@ -30,7 +30,8 @@ final class Recording implements Closeable {
     final int[] predictionCounts = new int[Classifier.LABELS.length];
     int latestClass = -1;
 
-    Recording(File dir, String participant, String purpose, int activity, Classifier model) throws Exception {
+    Recording(File dir, String participant, String purpose, int activity, Classifier model,
+              String pocketSide, String phoneTop, String screenFace) throws Exception {
         if (!dir.mkdir()) throw new IOException("Session ID already exists or storage is unavailable");
         this.dir = dir;
         blind = purpose.equals("final_test");
@@ -40,13 +41,21 @@ final class Recording implements Closeable {
             .put("device_model", Build.MANUFACTURER + " " + Build.MODEL).put("os_version", Build.VERSION.RELEASE)
             .put("placement", "waist").put("orientation", "portrait, top toward head, screen outward")
             .put("accelerometer_unit", "m/s^2").put("gyroscope_unit", "rad/s").put("requested_sampling_hz", 50);
+        boolean pocketMode = pocketSide != null;
+        if (pocketMode) {
+            metadata.put("placement", "unspecified".equals(pocketSide) ? "unspecified" : pocketSide + "_front_pocket")
+                .put("orientation", "top " + phoneTop + ", screen " + screenFace)
+                .put("phone_top", phoneTop).put("screen_face", screenFace).put("inference_mode", "pocket-v2");
+        }
         events = writer("events.csv");
         predictions = writer("predictions.csv");
         events.write("timestamp_ns,sensor,x,y,z,accuracy\n");
         predictions.write("window_start_ns,predicted_activity_id,inference_ms\n");
         stream = new WindowStream((start, window) -> {
             long before = SystemClock.elapsedRealtimeNanos();
-            int index = Classifier.top(model.predict(window));
+            int index = Classifier.top(pocketMode
+                ? model.predictPocket(window, "down".equals(phoneTop), "inward".equals(screenFace))
+                : model.predict(window));
             double ms = (SystemClock.elapsedRealtimeNanos() - before) / 1e6;
             latency.add(ms);
             latestClass = index;

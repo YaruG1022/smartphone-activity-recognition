@@ -7,7 +7,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from demo import DemoCNN
+from demo import DemoCNN, pocket_scores, ROOT
 from orientation import PocketCNN, rotated
 
 
@@ -20,6 +20,21 @@ class OrientationTests(unittest.TestCase):
         turned = rotated(x, torch.tensor(torch.pi / 2), mean, scale)
         expected = torch.tensor([[[-3., 2., 4., -6., 5., 7.]]])
         torch.testing.assert_close(turned * scale + mean, expected)
+
+    def test_pocket_pose_correction_and_gait_gate(self):
+        assets = ROOT / "mobile/variants/orientation"
+        model = DemoCNN(assets)
+        raw = np.loadtxt(assets / "replay.csv", delimiter=",")[:, 8:].reshape(-1, 128, 6)
+        raw[:, :, :3] /= 9.80665
+        views = [raw]
+        for _ in range(3):
+            views.append(views[-1][..., [1, 0, 2, 4, 3, 5]] * ([-1, 1, 1] * 2))
+        scores = np.stack([model.predict(v) for v in views])
+        expected = np.where((scores.argmax(2) < 3).all(0)[:, None], scores.mean(0), scores[0])
+        for top, face, signs in [("up", "outward", [1, 1, 1]), ("down", "outward", [-1, -1, 1]),
+                                 ("up", "inward", [-1, 1, -1]), ("down", "inward", [1, -1, -1])]:
+            observed = raw * (signs * 2)
+            np.testing.assert_allclose(pocket_scores(model, observed, top, face), expected, atol=1e-5)
 
     def test_training_model_matches_bundled_runtime(self):
         baseline = DemoCNN()

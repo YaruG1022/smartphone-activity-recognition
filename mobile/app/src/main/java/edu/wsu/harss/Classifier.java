@@ -74,6 +74,37 @@ public final class Classifier {
         return logits;
     }
 
+    /** Map a declared pocket pose to top-up, screen-out axes, then score gait views. */
+    public float[] predictPocket(double[][] raw, boolean topDown, boolean screenIn) {
+        double[][] view = new double[128][6];
+        int topSign = topDown ? -1 : 1;
+        int faceSign = screenIn ? -1 : 1;
+        for (int t = 0; t < 128; t++) {
+            for (int c = 0; c < 6; c += 3) {
+                view[t][c] = raw[t][c] * topSign * faceSign;
+                view[t][c + 1] = raw[t][c + 1] * topSign;
+                view[t][c + 2] = raw[t][c + 2] * faceSign;
+            }
+        }
+        float[] first = predict(view);
+        if (top(first) >= 3) return first;
+        float[] sum = first.clone();
+        for (int turn = 1; turn < 4; turn++) {
+            for (double[] row : view) {
+                for (int c = 0; c < 6; c += 3) {
+                    double x = row[c];
+                    row[c] = -row[c + 1];
+                    row[c + 1] = x;
+                }
+            }
+            float[] scores = predict(view);
+            if (top(scores) >= 3) return first;
+            for (int i = 0; i < sum.length; i++) sum[i] += scores[i];
+        }
+        for (int i = 0; i < sum.length; i++) sum[i] /= 4;
+        return sum;
+    }
+
     public static int top(float[] logits) {
         int best = 0;
         for (int i = 1; i < logits.length; i++) if (logits[i] > logits[best]) best = i;

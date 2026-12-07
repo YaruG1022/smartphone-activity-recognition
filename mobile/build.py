@@ -52,6 +52,8 @@ def build(stage, assets, orientation):
     if orientation:
         android = "{http://schemas.android.com/apk/res/android}"
         tree = ET.parse(manifest)
+        tree.getroot().set(android + "versionCode", "3")
+        tree.getroot().set(android + "versionName", "1.2")
         tree.find("application").set(android + "label", "HARSS Orientation")
         manifest = stage / "AndroidManifest.xml"
         tree.write(manifest, encoding="utf-8", xml_declaration=True)

@@ -28,13 +28,21 @@ def load_metadata(path: Path, *, allow_quick_check: bool = False) -> dict:
             raise ValueError(f"Invalid anonymous identifier: {name}")
     expected = {
         "schema_version": "sensor-record-v1",
-        "placement": "waist",
         "accelerometer_unit": "m/s^2",
         "gyroscope_unit": "rad/s",
     }
     for name, value in expected.items():
         if metadata.get(name) != value:
             raise ValueError(f"Recording metadata {name} must be {value}")
+    if metadata.get("inference_mode") == "pocket-v2":
+        if metadata["placement"] not in {"left_front_pocket", "right_front_pocket", "unspecified"}:
+            raise ValueError("Invalid pocket placement")
+        if metadata.get("phone_top") not in {"up", "down", "horizontal", "unspecified"}:
+            raise ValueError("Invalid phone top direction")
+        if metadata.get("screen_face") not in {"inward", "outward", "unspecified"}:
+            raise ValueError("Invalid pocket screen direction")
+    elif metadata["placement"] != "waist":
+        raise ValueError("Recording metadata placement must be waist for legacy recordings")
     quick = allow_quick_check and metadata.get("purpose") == "quick_check"
     if not quick and metadata.get("purpose") not in ("development", "final_test"):
         raise ValueError("Recording purpose must be development or final_test")
