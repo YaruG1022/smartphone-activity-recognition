@@ -21,7 +21,9 @@ def adb(*args):
 
 
 def screen():
-    adb("shell", "uiautomator", "dump", "/sdcard/harss-test-ui.xml")
+    report = adb("shell", "uiautomator", "dump", "/sdcard/harss-test-ui.xml")
+    if b"dumped to:" not in report:
+        raise RuntimeError("Could not capture current Android UI: " + report.decode())
     return ET.fromstring(adb("exec-out", "cat", "/sdcard/harss-test-ui.xml"))
 
 
@@ -39,11 +41,27 @@ def find(match):
 
 def tap(node):
     left, top, right, bottom = map(int, re.findall(r"\d+", node["bounds"]))
-    adb("shell", "input", "tap", (left+right)//2, (top+bottom)//2)
+    x, y = (left + right) // 2, (top + bottom) // 2
+    print(f"Touch {node['text']!r} at {x}, {y}", flush=True)
+    adb("shell", "input", "touchscreen", "swipe", x, y, x, y, 120)
 
 
 def tap_text(label):
     tap(find(lambda n: n["text"].casefold() == label.casefold() and n["enabled"] == "true"))
+
+
+def tap_until(label, arrived):
+    # Re-read the layout after each gesture. Retry only while the original
+    # control is still visible, so a delayed transition cannot tap the next screen.
+    for _ in range(4):
+        nodes = [node.attrib for node in screen().iter("node")]
+        if any(arrived(node) for node in nodes):
+            return
+        source = next((n for n in nodes if n["text"].casefold() == label.casefold() and n["enabled"] == "true"), None)
+        if source:
+            tap(source)
+        time.sleep(0.5)
+    find(arrived)
 
 
 def set_sensor(name, value):
@@ -55,10 +73,22 @@ def set_sensor(name, value):
 def run(seconds, output):
     session = "emu-" + str(int(time.time()))
     adb("shell", "am", "start", "-S", "-W", "-n", "edu.wsu.harss/.MainActivity")
-    tap_text("Replay six benchmark examples")
+    tap_until("Replay demo", lambda n: n["text"].count("max error") == 6)
     replay = find(lambda n: n["text"].count("max error") == 6)["text"]
     print(replay, flush=True)
     (output / "replay.png").write_bytes(adb("exec-out", "screencap", "-p"))
+
+    set_sensor("acceleration", "0:0:9.81")
+    set_sensor("gyroscope", "0:0:0")
+    tap_until("Start recognition", lambda n: n["text"].casefold() == "stop")
+    find(lambda n: n["text"] in {"Walking", "Walking upstairs", "Walking downstairs", "Standing", "Sitting", "Lying down"})
+    tap_text("Stop")
+    find(lambda n: n["text"] == "Actual activity: Unlabeled")
+    tap_text("Label activity (optional)")
+    tap_text("Standing")
+    find(lambda n: n["text"] == "Actual activity: Standing")
+    tap_text("Done")
+    tap_text("Experiment mode")
 
     tap(find(lambda n: n["class"] == "android.widget.EditText" and n["text"] == ""))
     adb("shell", "input", "text", session)

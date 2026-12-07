@@ -10,6 +10,7 @@ import org.json.JSONObject;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.zip.ZipEntry;
@@ -26,13 +27,16 @@ final class Recording implements Closeable {
     private long peakPssKb;
     String prediction = "Waiting for a complete window";
     final boolean blind;
+    final int[] predictionCounts = new int[Classifier.LABELS.length];
+    int latestClass = -1;
 
     Recording(File dir, String participant, String purpose, int activity, Classifier model) throws Exception {
         if (!dir.mkdir()) throw new IOException("Session ID already exists or storage is unavailable");
         this.dir = dir;
         blind = purpose.equals("final_test");
         metadata.put("schema_version", "sensor-record-v1").put("session_id", dir.getName())
-            .put("participant_id", participant).put("purpose", purpose).put("activity_id", activity)
+            .put("participant_id", participant).put("purpose", purpose)
+            .put("activity_id", activity == 0 ? JSONObject.NULL : activity)
             .put("device_model", Build.MANUFACTURER + " " + Build.MODEL).put("os_version", Build.VERSION.RELEASE)
             .put("placement", "waist").put("orientation", "portrait, top toward head, screen outward")
             .put("accelerometer_unit", "m/s^2").put("gyroscope_unit", "rad/s").put("requested_sampling_hz", 50);
@@ -45,6 +49,8 @@ final class Recording implements Closeable {
             int index = Classifier.top(model.predict(window));
             double ms = (SystemClock.elapsedRealtimeNanos() - before) / 1e6;
             latency.add(ms);
+            latestClass = index;
+            predictionCounts[index]++;
             try {
                 predictions.write(start + "," + (index + 1) + "," + ms + "\n");
             } catch (IOException error) { throw new UncheckedIOException(error); }
@@ -89,9 +95,30 @@ final class Recording implements Closeable {
             .put("inference_ms_median", (latency.get((latency.size()-1)/2) + latency.get(latency.size()/2))/2)
             .put("inference_ms_p95", latency.get((int)Math.ceil(.95 * latency.size())-1))
             .put("sampled_peak_pss_kb", peakPssKb);
+        if ("quick_check".equals(metadata.getString("purpose"))) {
+            metadata.put("prediction_counts", new org.json.JSONArray(predictionCounts));
+        }
+        writeMetadata(dir, metadata);
+    }
+
+    static JSONObject readMetadata(File dir) throws Exception {
+        byte[] bytes = Files.readAllBytes(new File(dir, "metadata.json").toPath());
+        return new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+    }
+
+    static void labelQuickCheck(File dir, int activity) throws Exception {
+        JSONObject saved = readMetadata(dir);
+        if (!"quick_check".equals(saved.getString("purpose")) || activity < 0 || activity > Classifier.LABELS.length)
+            throw new IOException("Invalid quick-check label");
+        saved.put("activity_id", activity == 0 ? JSONObject.NULL : activity);
+        writeMetadata(dir, saved);
+    }
+
+    private static void writeMetadata(File dir, JSONObject value) throws Exception {
         File temp = new File(dir, "metadata.tmp");
-        Files.write(temp.toPath(), metadata.toString(2).getBytes(StandardCharsets.UTF_8));
-        Files.move(temp.toPath(), new File(dir, "metadata.json").toPath());
+        Files.write(temp.toPath(), value.toString(2).getBytes(StandardCharsets.UTF_8));
+        Files.move(temp.toPath(), new File(dir, "metadata.json").toPath(),
+                   StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
     }
 
     @Override public void close() throws IOException {

@@ -3,6 +3,9 @@ on:
   push:
     branches: [submission-demo]
     paths: ['mobile/**', '.github/workflows/android-emulator.yml']
+  pull_request:
+    branches: [submission-demo]
+    paths: ['mobile/**', '.github/workflows/android-emulator.yml']
   workflow_dispatch:
 permissions:
   contents: read

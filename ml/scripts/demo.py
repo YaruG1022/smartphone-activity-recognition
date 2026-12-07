@@ -66,7 +66,7 @@ def score_sessions(directories, purpose):
     model = DemoCNN()
     sessions, true_labels, predicted_labels, seen = [], [], [], set()
     for directory in directories:
-        meta = load_metadata(directory / "metadata.json")
+        meta = load_metadata(directory / "metadata.json", allow_quick_check=purpose == "quick_check")
         if meta["purpose"] != purpose or meta["session_id"] in seen:
             raise ValueError("Expected unique sessions from the requested evaluation partition")
         seen.add(meta["session_id"])
@@ -78,21 +78,24 @@ def score_sessions(directories, purpose):
             live = {int(row["window_start_ns"]): int(row["predicted_activity_id"])-1
                     for row in csv.DictReader(stream)}
         matched = [(int(p), live[int(t)]) for t, p in zip(starts, predicted) if int(t) in live]
-        true = np.full(len(x), meta["activity_id"]-1, dtype=int)
+        accuracy = None
+        if meta["activity_id"] is not None:
+            true = np.full(len(x), meta["activity_id"]-1, dtype=int)
+            accuracy = float(np.mean(true == predicted))
+            true_labels.extend(true)
+            predicted_labels.extend(predicted)
         sessions.append({"session": meta["session_id"], "participant": meta["participant_id"],
-                         "accuracy": float(np.mean(true == predicted)), **summary,
+                         "accuracy": accuracy, **summary,
                          "live_windows": len(live), "matched_windows": len(matched),
                          "matching_predictions": sum(p == q for p, q in matched)})
-        true_labels.extend(true)
-        predicted_labels.extend(predicted)
     return {"purpose": purpose, "sessions": sessions, "classes": model.manifest["classes"],
-            "pooled_window_metrics": classification_metrics(true_labels, predicted_labels)}
+            "pooled_window_metrics": classification_metrics(true_labels, predicted_labels) if true_labels else None}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--session", type=Path, action="append", help="Directory containing an unpacked app export")
-    parser.add_argument("--purpose", choices=["development", "final_test"], default="development")
+    parser.add_argument("--purpose", choices=["development", "final_test", "quick_check"], default="development")
     args = parser.parse_args()
     if args.session:
         print(json.dumps(score_sessions(args.session, args.purpose), indent=2))
