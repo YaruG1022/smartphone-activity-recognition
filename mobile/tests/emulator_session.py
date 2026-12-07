@@ -46,6 +46,22 @@ def tap_text(label):
     tap(find(lambda n: n["text"].casefold() == label.casefold() and n["enabled"] == "true"))
 
 
+def start_quick_check():
+    # A wake-up or a layout change after replay can consume a tap on the emulator.
+    # Retry only while the start button is still visible; never stop a running capture.
+    for attempt in range(3):
+        nodes = [node.attrib for node in screen().iter("node")]
+        if any(node["text"].casefold() == "stop" for node in nodes):
+            return
+        start = next((node for node in nodes if node["text"].casefold() == "start recognition"), None)
+        if start is None:
+            raise RuntimeError("Unexpected quick-check screen: " + str([n["text"] for n in nodes if n["text"]]))
+        print(f"Starting quick check (attempt {attempt + 1}, bounds {start['bounds']})", flush=True)
+        tap(start)
+        time.sleep(0.5)
+    find(lambda n: n["text"].casefold() == "stop")
+
+
 def set_sensor(name, value):
     response = adb("emu", "sensor", "set", name, value).decode().strip()
     if "KO" in response or "OK" not in response:
@@ -60,7 +76,9 @@ def run(seconds, output):
     print(replay, flush=True)
     (output / "replay.png").write_bytes(adb("exec-out", "screencap", "-p"))
 
-    tap_text("Start recognition")
+    set_sensor("acceleration", "0:0:9.81")
+    set_sensor("gyroscope", "0:0:0")
+    start_quick_check()
     find(lambda n: n["text"] in {"Walking", "Walking upstairs", "Walking downstairs", "Standing", "Sitting", "Lying down"})
     tap_text("Stop")
     find(lambda n: n["text"] == "Actual activity: Unlabeled")
