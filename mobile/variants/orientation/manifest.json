@@ -1,0 +1,33 @@
+{
+  "run": "orientation/seed573/epoch23",
+  "model_sha256": "34135d2aa8f3f3439b489a8051446dd9f86726bdb938fa529fdbe6650c1313eb",
+  "replay_sha256": "a229dc35a19d931b6f12be0775e529e0027fc37b98583958c82564733d474b66",
+  "normalization_sha256": "0e288bcba1499a33edc00530603f6d270eb0f12a04eeccf612d3b26a83014da1",
+  "preprocessing_version": "preprocessing-v1",
+  "channels": [
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z"
+  ],
+  "classes": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "input_shape": [
+    1,
+    128,
+    6
+  ],
+  "output": "six logits",
+  "runtime": "HAR1 Java float32 CNN",
+  "replay_source": "First validation window per label in partition order, converted to phone units",
+  "parent_checkpoint_sha256": "6864836953a1a3f6da78b28ece1191a52948fce2f09fcd92e86dc5c5ff906003",
+  "parent_model_sha256": "0234348ac8cd1848d3b8f1d5612260dc6516abc4c4310bb10a10f98fd2c8cdbc"
+}

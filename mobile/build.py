@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
@@ -38,7 +39,7 @@ def classes_jar(stage, sources, platform=None):
     return jar
 
 
-def build(stage):
+def build(stage, assets, orientation):
     home = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
     if not home:
         raise SystemExit("Set ANDROID_HOME to the Android SDK directory.")
@@ -46,8 +47,17 @@ def build(stage):
     tools = sdk / "build-tools/35.0.0"
     platform = sdk / "platforms/android-35/android.jar"
     exe = ".exe" if WINDOWS else ""
-    run(tools / ("aapt2" + exe), "link", "-I", platform, "--manifest", MAIN / "AndroidManifest.xml",
-        "-A", MAIN / "assets", "-o", stage / "resources.apk")
+    manifest = MAIN / "AndroidManifest.xml"
+    package_options = []
+    if orientation:
+        android = "{http://schemas.android.com/apk/res/android}"
+        tree = ET.parse(manifest)
+        tree.find("application").set(android + "label", "HARSS Orientation")
+        manifest = stage / "AndroidManifest.xml"
+        tree.write(manifest, encoding="utf-8", xml_declaration=True)
+        package_options = ["--rename-manifest-package", "edu.wsu.harss.orientation"]
+    run(tools / ("aapt2" + exe), "link", "-I", platform, "--manifest", manifest,
+        *package_options, "-A", assets, "-o", stage / "resources.apk")
     jar = classes_jar(stage, sorted(SRC.glob("*.java")), platform)
     run(jdk("java"), "-cp", tools / "lib/d8.jar", "com.android.tools.r8.D8",
         "--lib", platform, "--min-api", "26", "--output", stage, jar)
@@ -61,7 +71,7 @@ def build(stage):
             "-validity", "3650", "-dname", "CN=HARSS Local Demo")
         shutil.copyfile(stage / "demo.p12", key)
     signer = tools / "lib/apksigner.jar"
-    signed = stage / "harss-demo.apk"
+    signed = stage / ("harss-orientation.apk" if orientation else "harss-demo.apk")
     run(jdk("java"), "-jar", signer, "sign", "--ks", key, "--ks-pass", "pass:android",
         "--out", signed, stage / "aligned.apk")
     run(jdk("java"), "-jar", signer, "verify", "--verbose", signed)
@@ -72,7 +82,9 @@ def build(stage):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", action="store_true", help="Run the Android inference code on a desktop JDK")
+    parser.add_argument("--orientation", action="store_true", help="Use the experimental waist-pocket CNN")
     args = parser.parse_args()
+    assets = ROOT / "variants/orientation" if args.orientation else MAIN / "assets"
     BUILD.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as temp:
         stage = Path(temp)
@@ -80,9 +92,9 @@ def main():
             sources = [SRC / (name + ".java") for name in ("Classifier", "WindowStream", "Replay")]
             jar = classes_jar(stage, sources + [ROOT / "tests/StreamCheck.java"])
             run(jdk("java"), "-cp", jar, "edu.wsu.harss.StreamCheck")
-            run(jdk("java"), "-cp", jar, "edu.wsu.harss.Replay", MAIN / "assets")
+            run(jdk("java"), "-cp", jar, "edu.wsu.harss.Replay", assets)
         else:
-            build(stage)
+            build(stage, assets, args.orientation)
 
 
 if __name__ == "__main__":
