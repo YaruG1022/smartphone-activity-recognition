@@ -1,7 +1,7 @@
 name: Android emulator test
 on:
   push:
-    branches: [codex/submission-demo]
+    branches: [submission-demo]
     paths: ['mobile/**', '.github/workflows/android-emulator.yml']
   workflow_dispatch:
 permissions:
