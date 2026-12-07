@@ -1,7 +1,7 @@
 # Sensor record v1
 
-Status: an acquisition specification and an offline Python reader. No Android
-recorder or real participant recording is included in this module.
+The [Android recorder](../mobile/README.md) produces this format. The Python
+reader validates exported sessions. The repository includes public benchmark samples.
 
 Each recording consists of a metadata JSON file and a UTF-8 CSV event file.
 One pair describes exactly one participant, session, device, placement, and
