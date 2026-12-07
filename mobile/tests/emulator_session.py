@@ -54,7 +54,7 @@ def set_sensor(name, value):
 
 def run(seconds, output):
     session = "emu-" + str(int(time.time()))
-    adb("shell", "am", "start", "-W", "-n", "edu.wsu.harss/.MainActivity")
+    adb("shell", "am", "start", "-S", "-W", "-n", "edu.wsu.harss/.MainActivity")
     tap_text("Replay six benchmark examples")
     replay = find(lambda n: n["text"].count("max error") == 6)["text"]
     print(replay, flush=True)
