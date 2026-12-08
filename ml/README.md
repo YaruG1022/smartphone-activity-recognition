@@ -16,6 +16,8 @@ and `notebooks/02_supervised_comparison.ipynb`. Install the `supervised` and
 The [desktop experiment record](../docs/experiments/desktop-v1/README.md)
 covers masked pretraining, validation-only model selection, and the official
 held-out evaluation. It includes the commands for reproducing both stages.
+The [SimCLR experiment](../docs/experiments/simclr-v1/README.md) compares contrastive
+pretraining with both desktop baselines at the same three label budgets.
 
 ## Install
 
