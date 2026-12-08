@@ -4,10 +4,10 @@ HARSS uses the accelerometer and gyroscope in a smartphone to recognize six acti
 
 ## Run the demo
 
-The complete course project is on the [submission-demo branch](https://github.com/YaruG1022/smartphone-activity-recognition/tree/submission-demo). For a fresh checkout, use:
+The complete course project is on the [main branch](https://github.com/YaruG1022/smartphone-activity-recognition/tree/main). For a fresh checkout, use:
 
 ```sh
-git clone --branch submission-demo https://github.com/YaruG1022/smartphone-activity-recognition.git
+git clone --branch main https://github.com/YaruG1022/smartphone-activity-recognition.git
 cd smartphone-activity-recognition
 ```
 
@@ -22,11 +22,11 @@ The repository includes the selected CNN, training normalization statistics and 
 
 | Task | Entry point |
 | --- | --- |
-| Run the classroom demo and inspect the results | [Project demo notebook](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/ml/notebooks/03_project_demo.ipynb) |
-| Build the app, record motion and export a session | [Android guide](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/mobile/README.md) |
-| Prepare UCI data, train models and run tests | [ML guide](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/ml/README.md) |
-| Inspect the model selection and official test results | [Desktop experiments](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/docs/experiments/desktop-v1/README.md) |
-| Inspect the Android integration test and measurements | [Emulator evaluation](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/docs/experiments/android-emulator-v1/README.md) |
+| Run the classroom demo and inspect the results | [Project demo notebook](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/ml/notebooks/03_project_demo.ipynb) |
+| Build the app, record motion and export a session | [Android guide](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/mobile/README.md) |
+| Prepare UCI data, train models and run tests | [ML guide](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/ml/README.md) |
+| Inspect the model selection and official test results | [Desktop experiments](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/docs/experiments/desktop-v1/README.md) |
+| Inspect the Android integration test and measurements | [Emulator evaluation](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/docs/experiments/android-emulator-v1/README.md) |
 
 ## Data and experiments
 
@@ -41,7 +41,9 @@ Each input contains 128 time steps from six sensor channels at 50 Hz, covering 2
 
 The neural model rows average three training seeds. Logistic regression uses one fit. To test masked pretraining, we compared the same CNN with and without pretraining at 10%, 25% and 100% labeled training data. Pretraining improved average validation macro-F1 at all three budgets. On the official test set the paired mean changes were −0.36, −0.71 and −0.23 percentage points, respectively.
 
-The single checkpoint selected by validation was the full-label pretrained CNN (seed 572). It achieved **92.09% accuracy and 0.9211 macro-F1** on the official test set. [Selection record](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/docs/experiments/desktop-v1/freeze.json) · [Per-run results and confusion matrices](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/docs/experiments/desktop-v1/test-results.json)
+The single checkpoint selected by validation was the full-label pretrained CNN (seed 572). It achieved **92.09% accuracy and 0.9211 macro-F1** on the official test set. [Selection record](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/docs/experiments/desktop-v1/freeze.json) · [Per-run results and confusion matrices](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/docs/experiments/desktop-v1/test-results.json)
+
+The [SimCLR experiment](docs/experiments/simclr-v1/README.md) compares contrastive pretraining with both controls. Three-seed mean test macro-F1 was 0.8987, 0.8966 and 0.9225 at 10%, 25% and 100% labels.
 
 ## Android recognition and verification
 
@@ -58,4 +60,8 @@ python -m pip install -e "./ml[supervised]"
 python -m unittest discover -s ml/tests -v
 ```
 
-To replay the six examples through the Java code used by the app, install a JDK, set `JAVA_HOME`, and run `python mobile/build.py --replay`. To build the APK, follow the [Android SDK setup](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/mobile/README.md). The [shared contracts](https://github.com/YaruG1022/smartphone-activity-recognition/blob/submission-demo/contracts/README.md) define units, channel order, windowing and output labels.
+To replay the six examples through the Java code used by the app, install a JDK, set `JAVA_HOME`, and run `python mobile/build.py --replay`. To build the APK, follow the [Android SDK setup](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/mobile/README.md). The [shared contracts](https://github.com/YaruG1022/smartphone-activity-recognition/blob/main/contracts/README.md) define units, channel order, windowing and output labels.
+
+## Project documentation
+
+See the [ML guide](ml/README.md) for training and evaluation, and the [Android guide](mobile/README.md) for the phone demo.
