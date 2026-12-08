@@ -65,3 +65,4 @@ To replay the six examples through the Java code used by the app, install a JDK,
 ## Project documentation
 
 See the [ML guide](ml/README.md) for training and evaluation, and the [Android guide](mobile/README.md) for the phone demo.
+The [development roadmap](docs/development-roadmap.md) records the project milestones, acceptance criteria, and fallback plans.
