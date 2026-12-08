@@ -1,0 +1,109 @@
+{
+  "workflow_run": 47724124526,
+  "smoke": {
+    "input": "virtual accelerometer and gyroscope",
+    "android_api": "35",
+    "build_sha": "68ac72e5733c7cdb7e96c42f6e89949bf3008350",
+    "recorded_seconds": 23.38575654,
+    "replay": "WALKING → WALKING  (max error 1.9e-06)\nWALKING_UPSTAIRS → WALKING_UPSTAIRS  (max error 2.9e-06)\nWALKING_DOWNSTAIRS → WALKING_DOWNSTAIRS  (max error 1.9e-06)\nSITTING → SITTING  (max error 1.4e-06)\nSTANDING → SITTING  (max error 1.4e-06)\nLAYING → LAYING  (max error 1.4e-06)\n",
+    "offline_matching_windows": 17,
+    "sensor_axis_peaks": {
+      "accelerometer": 9.809988975524902,
+      "gyroscope": 0.6000000238418579
+    },
+    "timing": {
+      "accelerometer": {
+        "events": 1169,
+        "observed_mean_hz": 50,
+        "median_interval_ms": 20,
+        "maximum_interval_ms": 20,
+        "gaps_over_100ms": 0
+      },
+      "gyroscope": {
+        "events": 1170,
+        "observed_mean_hz": 50,
+        "median_interval_ms": 20,
+        "maximum_interval_ms": 20,
+        "gaps_over_100ms": 0
+      }
+    },
+    "session_metadata": {
+      "schema_version": "sensor-record-v1",
+      "session_id": "emu-1796604225",
+      "participant_id": "p01",
+      "purpose": "development",
+      "activity_id": 1,
+      "device_model": "Google sdk_gphone64_x86_64",
+      "os_version": "15",
+      "placement": "waist",
+      "orientation": "portrait, top toward head, screen outward",
+      "accelerometer_unit": "m/s^2",
+      "gyroscope_unit": "rad/s",
+      "requested_sampling_hz": 50,
+      "stable_start_ns": 51513930466,
+      "stable_end_ns": 74899687006,
+      "accelerometer_mean_hz": 50,
+      "accelerometer_gaps_over_100ms": 0,
+      "gyroscope_mean_hz": 50,
+      "gyroscope_gaps_over_100ms": 0,
+      "windows": 17,
+      "timed_windows": 16,
+      "inference_ms_median": 0.9588220000000001,
+      "inference_ms_p95": 9.107673,
+      "sampled_peak_pss_kb": 18016
+    }
+  },
+  "stability": {
+    "input": "virtual accelerometer and gyroscope",
+    "android_api": "35",
+    "build_sha": "68ac72e5733c7cdb7e96c42f6e89949bf3008350",
+    "recorded_seconds": 602.12,
+    "replay": "WALKING → WALKING  (max error 1.9e-06)\nWALKING_UPSTAIRS → WALKING_UPSTAIRS  (max error 2.9e-06)\nWALKING_DOWNSTAIRS → WALKING_DOWNSTAIRS  (max error 1.9e-06)\nSITTING → SITTING  (max error 1.4e-06)\nSTANDING → SITTING  (max error 1.4e-06)\nLAYING → LAYING  (max error 1.4e-06)\n",
+    "offline_matching_windows": 469,
+    "sensor_axis_peaks": {
+      "accelerometer": 9.809988975524902,
+      "gyroscope": 0.6000000238418579
+    },
+    "timing": {
+      "accelerometer": {
+        "events": 30105,
+        "observed_mean_hz": 50,
+        "median_interval_ms": 20,
+        "maximum_interval_ms": 20,
+        "gaps_over_100ms": 0
+      },
+      "gyroscope": {
+        "events": 30107,
+        "observed_mean_hz": 50,
+        "median_interval_ms": 20,
+        "maximum_interval_ms": 20,
+        "gaps_over_100ms": 0
+      }
+    },
+    "session_metadata": {
+      "schema_version": "sensor-record-v1",
+      "session_id": "emu-1796604293",
+      "participant_id": "p01",
+      "purpose": "development",
+      "activity_id": 1,
+      "device_model": "Google sdk_gphone64_x86_64",
+      "os_version": "15",
+      "placement": "waist",
+      "orientation": "portrait, top toward head, screen outward",
+      "accelerometer_unit": "m/s^2",
+      "gyroscope_unit": "rad/s",
+      "requested_sampling_hz": 50,
+      "stable_start_ns": 114852119364,
+      "stable_end_ns": 716972119364,
+      "accelerometer_mean_hz": 50,
+      "accelerometer_gaps_over_100ms": 0,
+      "gyroscope_mean_hz": 50,
+      "gyroscope_gaps_over_100ms": 0,
+      "windows": 469,
+      "timed_windows": 468,
+      "inference_ms_median": 0.8228745,
+      "inference_ms_p95": 0.930455,
+      "sampled_peak_pss_kb": 23319
+    }
+  }
+}

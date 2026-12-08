@@ -2,8 +2,8 @@
 
 Status: input and label conventions are used by data preparation and the
 supervised classifiers. The [supervised guide](../docs/supervised-module.md)
-describes local checkpoints and `.pt2` CPU checks. Android runtime selection
-and on-device validation remain pending.
+describes local checkpoints and `.pt2` CPU checks. The [Android runtime](../mobile/README.md)
+uses the selected CNN and includes a six-window replay check.
 
 ## Input
 

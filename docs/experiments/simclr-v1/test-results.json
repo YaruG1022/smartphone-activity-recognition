@@ -1,0 +1,998 @@
+{
+  "freeze_sha256": "1c0f1f1bd625ab6cd2a4b971434113cc954e22d2f7abc9a51c84ecbada0a9a8b",
+  "test_sha256": "ba3c59bcc619ce690c2e5424e477f2c823a30064b737e79ee71d0ff0e518e8a7",
+  "runs": [
+    {
+      "seed": 570,
+      "label_percent": 10,
+      "best_epoch": 27,
+      "validation": {
+        "accuracy": 0.9268004722550177,
+        "macro_f1": 0.9299905845507386
+      },
+      "checkpoint": "simclr-labels010-seed570/model.pt",
+      "sha256": "260f6b1ad93b0c9af84a1f2ff7ffa2385f6c12f89b4dfa78901f2500cb84e1bb",
+      "subset_sha256": "e6c5834cb386784801c050c157aa39a93fbf12b7328e277bcd433c66a1869ac8",
+      "test": {
+        "accuracy": 0.9056667797760435,
+        "macro_f1": 0.9063093136832648,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.9643605870020965,
+            "recall": 0.9274193548387096,
+            "f1": 0.9455292908530318,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.973741794310722,
+            "recall": 0.9447983014861996,
+            "f1": 0.959051724137931,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.8874458874458875,
+            "recall": 0.9761904761904762,
+            "f1": 0.9297052154195011,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.78515625,
+            "recall": 0.8187372708757638,
+            "f1": 0.8015952143569293,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.8350100603621731,
+            "recall": 0.7800751879699248,
+            "f1": 0.8066083576287658,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 0.9907749077490775,
+            "recall": 1.0,
+            "f1": 0.995366079703429,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            460,
+            1,
+            34,
+            1,
+            0,
+            0
+          ],
+          [
+            8,
+            445,
+            18,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            4,
+            410,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            402,
+            82,
+            5
+          ],
+          [
+            3,
+            5,
+            0,
+            109,
+            415,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            537
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 570,
+      "label_percent": 25,
+      "best_epoch": 14,
+      "validation": {
+        "accuracy": 0.9338842975206612,
+        "macro_f1": 0.9369098843504604
+      },
+      "checkpoint": "simclr-labels025-seed570/model.pt",
+      "sha256": "d141b803f3288c7579ecc515e689457a834d9a6d3fb92f0ca5e19577b9b15e3e",
+      "subset_sha256": "0fafd24860bce698bec8a2ad4c6832852cad061b027437a304fedce01d39c089",
+      "test": {
+        "accuracy": 0.9005768578215134,
+        "macro_f1": 0.9009844704116228,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.9680851063829787,
+            "recall": 0.9173387096774194,
+            "f1": 0.9420289855072463,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.9671052631578947,
+            "recall": 0.9363057324840764,
+            "f1": 0.9514563106796117,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.8697478991596639,
+            "recall": 0.9857142857142858,
+            "f1": 0.9241071428571429,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.7954545454545454,
+            "recall": 0.7841140529531568,
+            "f1": 0.7897435897435897,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.8115384615384615,
+            "recall": 0.793233082706767,
+            "f1": 0.8022813688212928,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 0.9926062846580407,
+            "recall": 1.0,
+            "f1": 0.9962894248608535,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            455,
+            3,
+            38,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            441,
+            23,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            414,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            385,
+            98,
+            4
+          ],
+          [
+            5,
+            6,
+            0,
+            99,
+            422,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            537
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 570,
+      "label_percent": 100,
+      "best_epoch": 19,
+      "validation": {
+        "accuracy": 0.9421487603305785,
+        "macro_f1": 0.9448986333255052
+      },
+      "checkpoint": "simclr-labels100-seed570/model.pt",
+      "sha256": "429d1f05a44e08f4a6e425e089b22f76e2978dbc2f9ca050af047530260be410",
+      "subset_sha256": "36f4e7a258e12e917689c2c0cbb2d9e19d60eb088a9279a330e16aeb453b6499",
+      "test": {
+        "accuracy": 0.9239904988123515,
+        "macro_f1": 0.9237920889748406,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.9957446808510638,
+            "recall": 0.9435483870967742,
+            "f1": 0.968944099378882,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.9404255319148936,
+            "recall": 0.9384288747346072,
+            "f1": 0.9394261424017003,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.88,
+            "recall": 0.9952380952380953,
+            "f1": 0.9340782122905028,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.8286852589641435,
+            "recall": 0.8472505091649695,
+            "f1": 0.837865055387714,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.896551724137931,
+            "recall": 0.8308270676691729,
+            "f1": 0.8624390243902439,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            468,
+            0,
+            28,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            442,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            418,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            416,
+            51,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            86,
+            442,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            537
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 571,
+      "label_percent": 10,
+      "best_epoch": 30,
+      "validation": {
+        "accuracy": 0.9185360094451004,
+        "macro_f1": 0.9210772775710923
+      },
+      "checkpoint": "simclr-labels010-seed571/model.pt",
+      "sha256": "3b51eee8c9a233b5de0f3d3a4aee58fd8f61724c55aa42af2afc34edad76c754",
+      "subset_sha256": "c6938387e3440f5c94566ebec11cdb0a5880d868be5fea41651e870bd6581ddd",
+      "test": {
+        "accuracy": 0.8978622327790974,
+        "macro_f1": 0.8980957809820627,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.987012987012987,
+            "recall": 0.9193548387096774,
+            "f1": 0.9519832985386222,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.9685393258426966,
+            "recall": 0.9150743099787686,
+            "f1": 0.9410480349344978,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.845841784989858,
+            "recall": 0.9928571428571429,
+            "f1": 0.9134720700985761,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.8043010752688172,
+            "recall": 0.7617107942973523,
+            "f1": 0.7824267782426778,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.7966728280961183,
+            "recall": 0.8101503759398496,
+            "f1": 0.8033550792171482,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 0.9926062846580407,
+            "recall": 1.0,
+            "f1": 0.9962894248608535,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            456,
+            4,
+            36,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            431,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            417,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            374,
+            110,
+            4
+          ],
+          [
+            4,
+            6,
+            0,
+            91,
+            431,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            537
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 571,
+      "label_percent": 25,
+      "best_epoch": 13,
+      "validation": {
+        "accuracy": 0.9208972845336482,
+        "macro_f1": 0.9236128282966596
+      },
+      "checkpoint": "simclr-labels025-seed571/model.pt",
+      "sha256": "002585fad5d6704a0df2bd4bdacf1a6411b448b0604544a000ec9136366e14a1",
+      "subset_sha256": "baf400ae5058939e3546ba52e025af2a2fc5238fdacbe407bf94e1134a2b28c3",
+      "test": {
+        "accuracy": 0.8907363420427553,
+        "macro_f1": 0.8912418539502455,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.9785867237687366,
+            "recall": 0.9213709677419355,
+            "f1": 0.9491173416407062,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.9405286343612335,
+            "recall": 0.9065817409766455,
+            "f1": 0.9232432432432433,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.8383838383838383,
+            "recall": 0.9880952380952381,
+            "f1": 0.907103825136612,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.7835671342685371,
+            "recall": 0.7963340122199593,
+            "f1": 0.7898989898989899,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.8165680473372781,
+            "recall": 0.7781954887218046,
+            "f1": 0.7969201154956689,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 0.9923809523809524,
+            "recall": 0.9702048417132216,
+            "f1": 0.9811676082862524,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            457,
+            3,
+            36,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            427,
+            44,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            415,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            391,
+            93,
+            4
+          ],
+          [
+            5,
+            5,
+            0,
+            108,
+            414,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            521
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 571,
+      "label_percent": 100,
+      "best_epoch": 9,
+      "validation": {
+        "accuracy": 0.9315230224321134,
+        "macro_f1": 0.9345854634549657
+      },
+      "checkpoint": "simclr-labels100-seed571/model.pt",
+      "sha256": "39c012035f724fce651ceea819997f3775325300fcc72aa78abcacfc80088a61",
+      "subset_sha256": "36f4e7a258e12e917689c2c0cbb2d9e19d60eb088a9279a330e16aeb453b6499",
+      "test": {
+        "accuracy": 0.9110960298608755,
+        "macro_f1": 0.9116477291206518,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.9978632478632479,
+            "recall": 0.9415322580645161,
+            "f1": 0.9688796680497925,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.9606126914660832,
+            "recall": 0.9320594479830149,
+            "f1": 0.9461206896551724,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.8784067085953878,
+            "recall": 0.9976190476190476,
+            "f1": 0.9342251950947603,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.7924901185770751,
+            "recall": 0.8167006109979633,
+            "f1": 0.8044132397191575,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.8406374501992032,
+            "recall": 0.793233082706767,
+            "f1": 0.816247582205029,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            467,
+            3,
+            26,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            439,
+            32,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            419,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            401,
+            80,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            105,
+            422,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            537
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 572,
+      "label_percent": 10,
+      "best_epoch": 29,
+      "validation": {
+        "accuracy": 0.9232585596221959,
+        "macro_f1": 0.9260673614953162
+      },
+      "checkpoint": "simclr-labels010-seed572/model.pt",
+      "sha256": "0752368dd30081580340586cf16ef840bc15f3bb1b9537adbc9f170dbacadfc2",
+      "subset_sha256": "1602504d1ca0ff4ac9ecbcb9b0eaca7a08317c1c770a15d13b3ac1fc5a751d94",
+      "test": {
+        "accuracy": 0.8903970139124533,
+        "macro_f1": 0.8915919694053992,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.9810526315789474,
+            "recall": 0.9395161290322581,
+            "f1": 0.9598352214212152,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.9120654396728016,
+            "recall": 0.9469214437367304,
+            "f1": 0.9291666666666667,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.8817204301075269,
+            "recall": 0.9761904761904762,
+            "f1": 0.9265536723163842,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.7632093933463796,
+            "recall": 0.7942973523421588,
+            "f1": 0.7784431137724551,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.8088531187122736,
+            "recall": 0.7556390977443609,
+            "f1": 0.7813411078717201,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 1.0,
+            "recall": 0.9497206703910615,
+            "f1": 0.9742120343839542,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            466,
+            1,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            446,
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            3,
+            410,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            2,
+            390,
+            95,
+            0
+          ],
+          [
+            1,
+            8,
+            0,
+            121,
+            402,
+            0
+          ],
+          [
+            0,
+            27,
+            0,
+            0,
+            0,
+            510
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 572,
+      "label_percent": 25,
+      "best_epoch": 19,
+      "validation": {
+        "accuracy": 0.9256198347107438,
+        "macro_f1": 0.928919426039951
+      },
+      "checkpoint": "simclr-labels025-seed572/model.pt",
+      "sha256": "97139486bb87c0654689929b31aff7297f461ec3c427f2d7452b91ea4eee6901",
+      "subset_sha256": "a23e2d300e195eaf2e052609caf5545a79f5860e6cf1a0271107543076d774c7",
+      "test": {
+        "accuracy": 0.8965049202578894,
+        "macro_f1": 0.8974413153710104,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.9790356394129979,
+            "recall": 0.9415322580645161,
+            "f1": 0.959917780061665,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.9326315789473684,
+            "recall": 0.940552016985138,
+            "f1": 0.9365750528541226,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.8836206896551724,
+            "recall": 0.9761904761904762,
+            "f1": 0.9276018099547512,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.7734375,
+            "recall": 0.8065173116089613,
+            "f1": 0.7896311066799602,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.8222222222222222,
+            "recall": 0.7650375939849624,
+            "f1": 0.7925998052580331,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 0.9904580152671756,
+            "recall": 0.9664804469273743,
+            "f1": 0.9783223374175306,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            467,
+            2,
+            27,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            443,
+            27,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            1,
+            410,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            396,
+            88,
+            5
+          ],
+          [
+            0,
+            9,
+            0,
+            116,
+            407,
+            0
+          ],
+          [
+            0,
+            18,
+            0,
+            0,
+            0,
+            519
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 572,
+      "label_percent": 100,
+      "best_epoch": 25,
+      "validation": {
+        "accuracy": 0.9433293978748524,
+        "macro_f1": 0.9458535102638205
+      },
+      "checkpoint": "simclr-labels100-seed572/model.pt",
+      "sha256": "b47440e646ab81cb2c9cb9299fb1ecfa6d0ca81b291bb69ab36bbe9948e59f15",
+      "subset_sha256": "36f4e7a258e12e917689c2c0cbb2d9e19d60eb088a9279a330e16aeb453b6499",
+      "test": {
+        "accuracy": 0.9317950458092976,
+        "macro_f1": 0.9320285547052563,
+        "per_class": {
+          "WALKING": {
+            "precision": 0.9915254237288136,
+            "recall": 0.9435483870967742,
+            "f1": 0.9669421487603306,
+            "support": 496
+          },
+          "WALKING_UPSTAIRS": {
+            "precision": 0.9846491228070176,
+            "recall": 0.9532908704883227,
+            "f1": 0.9687162891046386,
+            "support": 471
+          },
+          "WALKING_DOWNSTAIRS": {
+            "precision": 0.8946236559139785,
+            "recall": 0.9904761904761905,
+            "f1": 0.9401129943502825,
+            "support": 420
+          },
+          "SITTING": {
+            "precision": 0.865546218487395,
+            "recall": 0.8391038696537678,
+            "f1": 0.8521199586349535,
+            "support": 491
+          },
+          "STANDING": {
+            "precision": 0.8656716417910447,
+            "recall": 0.8721804511278195,
+            "f1": 0.8689138576779026,
+            "support": 532
+          },
+          "LAYING": {
+            "precision": 0.9907749077490775,
+            "recall": 1.0,
+            "f1": 0.995366079703429,
+            "support": 537
+          }
+        },
+        "confusion_matrix": [
+          [
+            468,
+            1,
+            27,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            449,
+            22,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            416,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            412,
+            72,
+            5
+          ],
+          [
+            0,
+            4,
+            0,
+            64,
+            464,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            537
+          ]
+        ]
+      }
+    }
+  ],
+  "summary": [
+    {
+      "label_percent": 10,
+      "method": "scratch",
+      "validation_macro_f1": 0.9271134057232808,
+      "test_macro_f1": 0.902121425654705
+    },
+    {
+      "label_percent": 10,
+      "method": "pretrained",
+      "validation_macro_f1": 0.9327542873451424,
+      "test_macro_f1": 0.8985182366623166
+    },
+    {
+      "label_percent": 10,
+      "method": "simclr",
+      "validation_macro_f1": 0.9257117412057156,
+      "test_macro_f1": 0.8986656880235756
+    },
+    {
+      "label_percent": 25,
+      "method": "scratch",
+      "validation_macro_f1": 0.9304924732500054,
+      "test_macro_f1": 0.9092672104018749
+    },
+    {
+      "label_percent": 25,
+      "method": "pretrained",
+      "validation_macro_f1": 0.9372556774025079,
+      "test_macro_f1": 0.9021193586675458
+    },
+    {
+      "label_percent": 25,
+      "method": "simclr",
+      "validation_macro_f1": 0.9298140462290236,
+      "test_macro_f1": 0.8965558799109595
+    },
+    {
+      "label_percent": 100,
+      "method": "scratch",
+      "validation_macro_f1": 0.935794757423977,
+      "test_macro_f1": 0.9107968609392598
+    },
+    {
+      "label_percent": 100,
+      "method": "pretrained",
+      "validation_macro_f1": 0.9419841704196038,
+      "test_macro_f1": 0.908474808244164
+    },
+    {
+      "label_percent": 100,
+      "method": "simclr",
+      "validation_macro_f1": 0.9417792023480971,
+      "test_macro_f1": 0.9224894576002496
+    }
+  ]
+}

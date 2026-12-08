@@ -1,7 +1,7 @@
 # Sensor record v1
 
-Status: an acquisition specification and an offline Python reader. No Android
-recorder or real participant recording is included in this module.
+The [Android recorder](../mobile/README.md) produces this format. The Python
+reader validates exported sessions. The repository includes public benchmark samples.
 
 Each recording consists of a metadata JSON file and a UTF-8 CSV event file.
 One pair describes exactly one participant, session, device, placement, and
@@ -43,6 +43,10 @@ real device must be filled from that device, not copied from this example.
   placement photograph reference without identifying information, and notes.
 - IDs must be anonymous. Store participant consent and any identity mapping
   outside Git. Raw personal recordings also stay outside Git.
+
+### Simple-mode exports
+
+Casual recordings use `purpose: "quick_check"`, a generated session ID and the anonymous participant value `anonymous`. The required `activity_id` field is initially JSON `null`. The user can assign a UCI activity ID after recording if one activity covered the whole interval. The `prediction_counts` array counts model predictions in UCI ID order. A label change updates metadata only. The desktop demo accepts these sessions with `--purpose quick_check`. The research data-preparation pipeline continues to require a labeled development or final-test session.
 
 ## Event CSV
 

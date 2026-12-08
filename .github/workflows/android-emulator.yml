@@ -1,0 +1,54 @@
+name: Android emulator test
+on:
+  push:
+    branches: [submission-demo]
+    paths: ['mobile/**', '.github/workflows/android-emulator.yml']
+  pull_request:
+    branches: [submission-demo]
+    paths: ['mobile/**', '.github/workflows/android-emulator.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+      - name: Build APK and prepare Android 35
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
+          python mobile/build.py
+          python -m pip install numpy scikit-learn
+      - name: Boot Pixel 7 emulator
+        run: |
+          sudo chown "$(id -un)" /dev/kvm
+          echo no | avdmanager create avd -n harss-ci -k 'system-images;android-35;google_apis;x86_64' -d pixel_7
+          printf '\nhw.accelerometer=yes\nhw.gyroscope=yes\n' >> "$HOME/.android/avd/harss-ci.avd/config.ini"
+          "$ANDROID_HOME/emulator/emulator" -avd harss-ci -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 280 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 3; done' || { tail -80 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell wm size 1080x2400
+          adb shell wm density 280
+          adb shell settings put system screen_off_timeout 1800000
+          adb install -r mobile/build/harss-demo.apk
+      - name: Replay, record virtual sensors and export
+        env:
+          PYTHONPATH: ml/src
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python -u mobile/tests/emulator_session.py --seconds 20 --output mobile/build/emulator-run/smoke
+          python -u mobile/tests/emulator_session.py --seconds 600 --output mobile/build/emulator-run/stability
+      - name: Save test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-evidence
+          path: mobile/build/emulator-run/
+          retention-days: 14

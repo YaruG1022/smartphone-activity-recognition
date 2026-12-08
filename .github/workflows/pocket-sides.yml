@@ -1,0 +1,31 @@
+name: Paired pocket evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [orientation-robustness]
+    paths: ['ml/scripts/evaluate_pocket_sides.py', '.github/workflows/pocket-sides.yml']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the published paired pocket recordings
+        run: |
+          curl --fail --location --retry 2 --max-time 180 -o "$RUNNER_TEMP/sensors.rar" https://www.utwente.nl/en/eemcs/ps/dataset-folder/sensors-activity-recognition-dataset-shoaib.rar
+          sha256sum "$RUNNER_TEMP/sensors.rar"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unar
+          unar -q -o "$RUNNER_TEMP/shoaib" "$RUNNER_TEMP/sensors.rar"
+      - name: Evaluate the frozen model
+        run: |
+          python -m pip install 'numpy>=1.26,<3'
+          python ml/scripts/evaluate_pocket_sides.py "$RUNNER_TEMP/shoaib" --output paired-pockets.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-pocket-scores
+          path: paired-pockets.csv

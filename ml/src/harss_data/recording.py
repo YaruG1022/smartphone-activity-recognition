@@ -13,7 +13,7 @@ from .spec import MAX_GAP_NS, PERIOD_NS, STRIDE, WINDOW_SIZE
 EVENT_COLUMNS = ["timestamp_ns", "sensor", "x", "y", "z", "accuracy"]
 
 
-def load_metadata(path: Path) -> dict:
+def load_metadata(path: Path, *, allow_quick_check: bool = False) -> dict:
     metadata = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(metadata, dict):
         raise ValueError("Recording metadata must be a JSON object")
@@ -28,17 +28,27 @@ def load_metadata(path: Path) -> dict:
             raise ValueError(f"Invalid anonymous identifier: {name}")
     expected = {
         "schema_version": "sensor-record-v1",
-        "placement": "waist",
         "accelerometer_unit": "m/s^2",
         "gyroscope_unit": "rad/s",
     }
     for name, value in expected.items():
         if metadata.get(name) != value:
             raise ValueError(f"Recording metadata {name} must be {value}")
-    if metadata.get("purpose") not in ("development", "final_test"):
+    if metadata.get("inference_mode") == "pocket-v2":
+        if metadata["placement"] not in {"left_front_pocket", "right_front_pocket", "unspecified"}:
+            raise ValueError("Invalid pocket placement")
+        if metadata.get("phone_top") not in {"up", "down", "horizontal", "unspecified"}:
+            raise ValueError("Invalid phone top direction")
+        if metadata.get("screen_face") not in {"inward", "outward", "unspecified"}:
+            raise ValueError("Invalid pocket screen direction")
+    elif metadata["placement"] != "waist":
+        raise ValueError("Recording metadata placement must be waist for legacy recordings")
+    quick = allow_quick_check and metadata.get("purpose") == "quick_check"
+    if not quick and metadata.get("purpose") not in ("development", "final_test"):
         raise ValueError("Recording purpose must be development or final_test")
     activity = metadata.get("activity_id")
-    if type(activity) is not int or activity not in range(1, 7):
+    unlabeled = quick and "activity_id" in metadata and activity is None
+    if not unlabeled and (type(activity) is not int or activity not in range(1, 7)):
         raise ValueError("Recording activity_id must be the original UCI ID 1..6")
     rate = metadata.get("requested_sampling_hz")
     if (type(rate) not in (int, float) or not np.isfinite(rate) or rate <= 0):

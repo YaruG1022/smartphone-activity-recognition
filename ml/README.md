@@ -4,7 +4,7 @@ Module 1 is implemented as the small NumPy package `harss-data`. It downloads
 or accepts a pinned UCI HAR archive, prepares subject-isolated six-channel
 windows, saves training-only normalization, and validates offline phone
 recordings. The supervised comparison is available as a separate optional
-package; Android development remains later work.
+package. The [Android guide](../mobile/README.md) covers live recording and inference.
 
 Run the commands below from the **repository root**. Python 3.10 or newer is
 required. The base data package depends only on NumPy; tests use Python's `unittest`.
@@ -12,6 +12,12 @@ required. The base data package depends only on NumPy; tests use Python's `unitt
 For Module 2, see [the supervised comparison guide](../docs/supervised-module.md)
 and `notebooks/02_supervised_comparison.ipynb`. Install the `supervised` and
 `notebook` extras before running the comparison or the additional tests.
+
+The [desktop experiment record](../docs/experiments/desktop-v1/README.md)
+covers masked pretraining, validation-only model selection, and the official
+held-out evaluation. It includes the commands for reproducing both stages.
+The [SimCLR experiment](../docs/experiments/simclr-v1/README.md) compares contrastive
+pretraining with both desktop baselines at the same three label budgets.
 
 ## Install
 
